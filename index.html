@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Jiménez — Sistemas, Redes, Marketing Digital e IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#070B14',
+            surface: '#0E1525',
+            surfaceElev: '#141E33',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      background-color: #070B14;
+      color: #F8FAFC;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-color: #070B14;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.11), transparent 45%);
+      overflow-x: hidden;
+    }
+
+    /* Superficie bento moderna con bordes sutiles y acentos vibrantes */
+    .bento-card {
+      background: linear-gradient(155deg, rgba(20, 30, 51, 0.88) 0%, rgba(11, 18, 34, 0.94) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.22s ease, filter 0.22s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 16px 36px -16px rgba(34, 211, 238, 0.22);
+    }
+
+    .gradient-title {
+      background: linear-gradient(105deg, #FFFFFF 0%, #67E8F9 48%, #C4B5FD 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .avatar-ring {
+      background: linear-gradient(135deg, #22D3EE 0%, #10B981 48%, #A855F7 100%);
+      padding: 3px;
+    }
+
+    .filter-btn {
+      background: rgba(14, 21, 37, 0.85);
+      color: #CBD5E1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(34, 211, 238, 0.6);
+      color: #FFFFFF;
+    }
+
+    .filter-btn.is-active {
+      background: linear-gradient(120deg, #06B6D4 0%, #10B981 52%, #8B5CF6 100%);
+      color: #06101D;
+      font-weight: 700;
+      border-color: transparent;
+      box-shadow: 0 10px 24px -8px rgba(34, 211, 238, 0.45);
+    }
+
+    .filter-item.is-hidden-area {
+      opacity: 0.22;
+      filter: grayscale(45%);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .bento-card {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+      }
+      .gradient-title {
+        -webkit-text-fill-color: #0F172A !important;
+        color: #0F172A !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Banner de notificación visual (sin alert) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] sm:max-w-md w-fit bg-slate-900/95 text-white px-4 py-3 rounded-2xl border border-cyan-400/50 shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-2 transition-all duration-200 backdrop-blur-md"
+  >
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-text">Acción completada.</span>
+  </div>
+
+  <!-- Barra de navegación superior -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 text-xs sm:text-sm font-bold tracking-tight text-white truncate">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-cyan-400 via-emerald-400 to-violet-500"></span>
+        <span>JOSÉ JIMÉNEZ</span>
+        <span class="hidden md:inline text-cyan-300/80 font-medium">/ CV INTERACTIVO</span>
+      </a>
+
+      <nav aria-label="Secciones principales" class="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-300">
+        <a href="#enfoque" class="hover:text-cyan-300 transition-colors">IA y Versatilidad</a>
+        <a href="#capacidades" class="hover:text-cyan-300 transition-colors">Áreas y Habilidades</a>
+        <a href="#experiencia" class="hover:text-cyan-300 transition-colors">Experiencia</a>
+        <a href="#proyectos" class="hover:text-cyan-300 transition-colors">Proyectos</a>
+        <a href="#formacion" class="hover:text-cyan-300 transition-colors">Formación</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="btn-copy-header"
+          class="px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-100 bg-slate-900/90 hover:border-cyan-400 hover:text-cyan-200 transition-colors cursor-pointer"
+        >
+          Copiar datos
+        </button>
+        <button
+          type="button"
+          data-open-contact="general"
+          class="open-contact-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-400 text-slate-950 hover:brightness-110 transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
+        >
+          Contactar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-14">
+
+    <!-- HERO BENTO PRINCIPAL -->
+    <section class="bento-card rounded-3xl p-6 sm:p-8 lg:p-10">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <!-- Retrato con ruta relativa foto.png + carga instantánea local + respaldo JJ -->
+          <div class="flex flex-col items-center gap-2 shrink-0">
+            <div class="avatar-ring rounded-full shadow-lg shadow-cyan-500/20">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-slate-900 relative flex items-center justify-center">
+                <img
+                  id="profile-photo"
+                  src="foto.png"
+                  alt="Fotografía de perfil de José Jiménez"
+                  class="w-full h-full object-cover"
+                />
+                <div
+                  id="photo-fallback-badge"
+                  class="hidden absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex-col items-center justify-center text-center p-2"
+                >
+                  <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent">JJ</span>
+                  <span class="text-[10px] font-medium text-slate-300 leading-tight mt-0.5">José Jiménez</span>
+                </div>
+              </div>
+            </div>
+            <label
+              for="photo-upload-input"
+              class="no-print text-[11px] font-semibold text-cyan-300 hover:text-cyan-200 underline underline-offset-2 cursor-pointer transition-colors"
+            >
+              Cargar / cambiar foto
+            </label>
+            <input id="photo-upload-input" type="file" accept="image/*" class="hidden" />
+          </div>
+
+          <div class="space-y-3">
+            <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/35 text-cyan-300">
+              <span>Tocuyo de la Costa, Estado Falcón · Venezuela</span>
+              <span aria-hidden="true">•</span>
+              <span class="text-emerald-300">Presencial y Remoto</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight gradient-title leading-[1.08]">
+              José Jiménez
+            </h1>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-200 max-w-2xl leading-snug">
+              Sistemas, Redes y Soporte <span class="text-cyan-400">·</span> Marketing Digital y Web <span class="text-violet-400">·</span> Resolución Práctica con IA
+            </p>
+
+            <p class="text-xs sm:text-sm text-slate-300/95 max-w-2xl leading-relaxed">
+              Estudiante avanzado de <strong class="text-white font-semibold">Ingeniería de Sistemas (último semestre pendiente)</strong> con experiencia en redes, soporte, campañas de Meta Ads y desarrollo web. Uso <strong class="text-cyan-300 font-semibold">ChatGPT, Claude y asistentes de código</strong> todos los días para investigar, diagnosticar fallos, automatizar tareas y resolver problemas reales de forma rápida y adaptable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tarjetas de resumen rápido -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-64 shrink-0">
+          <div class="rounded-2xl bg-slate-950/80 border border-cyan-500/25 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">Base Académica</p>
+            <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Ing. de Sistemas</p>
+            <p class="text-[11px] text-slate-400">Último semestre pendiente</p>
+          </div>
+          <div class="rounded-2xl bg-slate-950/80 border border-violet-500/25 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">Trabajo Diario</p>
+            <p class="text-xs sm:text-sm font-bold text-white mt-0.5">IA para Resolver</p>
+            <p class="text-[11px] text-slate-400">ChatGPT · Claude · Código</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1 lg:col-span-1 rounded-2xl bg-slate-950/80 border border-emerald-500/25 p-3.5">
+            <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold">Alcance Amplio</p>
+            <p class="text-xs sm:text-sm font-bold text-white mt-0.5">Operativo + Digital</p>
+            <p class="text-[11px] text-slate-400">Redes, Ads, Web y Apps</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos de contacto y botones principales -->
+      <div class="mt-7 pt-5 border-t border-slate-800/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200">
+          <span class="inline-flex items-center gap-1.5">
+            <strong class="font-semibold text-cyan-300">Ubicación:</strong>
+            <span>Tocuyo de la Costa, Estado Falcón, Venezuela</span>
+          </span>
+          <a href="tel:+584144141747" class="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors">
+            <strong class="font-semibold text-cyan-300">Tel:</strong>
+            <span>+58-414-414-1747</span>
+          </a>
+          <a href="mailto:joseyenkar13@gmail.com" class="inline-flex items-center gap-1.5 hover:text-cyan-300 transition-colors break-all">
+            <strong class="font-semibold text-cyan-300">Correo:</strong>
+            <span>joseyenkar13@gmail.com</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button
+            type="button"
+            data-copy="+58-414-414-1747"
+            data-label="Teléfono (+58-414-414-1747)"
+            class="copy-trigger px-3.5 py-1.5 rounded-xl border border-slate-700 bg-slate-900/90 text-xs font-medium text-slate-100 hover:border-cyan-400 hover:text-cyan-200 transition-colors cursor-pointer"
+          >
+            Copiar teléfono
+          </button>
+          <button
+            type="button"
+            data-copy="joseyenkar13@gmail.com"
+            data-label="Correo (joseyenkar13@gmail.com)"
+            class="copy-trigger px-3.5 py-1.5 rounded-xl border border-slate-700 bg-slate-900/90 text-xs font-medium text-slate-100 hover:border-cyan-400 hover:text-cyan-200 transition-colors cursor-pointer"
+          >
+            Copiar correo
+          </button>
+          <button
+            type="button"
+            id="btn-print-cv"
+            class="px-3.5 py-1.5 rounded-xl border border-violet-400/45 bg-violet-500/15 text-xs font-semibold text-violet-200 hover:bg-violet-500/25 transition-colors cursor-pointer"
+          >
+            Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE FILTROS / VER ÁREAS -->
+    <section aria-label="Filtrar áreas del perfil" class="no-print bento-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-300">Ver / Filtrar por área</p>
+          <p id="filter-description" class="text-xs sm:text-sm text-slate-300">
+            Mostrando todo el perfil: infraestructura y redes, marketing digital y web, e inteligencia artificial y desarrollo.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Opciones de filtro">
+          <button type="button" data-filter="all" class="filter-btn is-active px-3.5 py-2 rounded-xl text-xs cursor-pointer">
+            Todo
+          </button>
+          <button type="button" data-filter="infra" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+            Infraestructura y Redes
+          </button>
+          <button type="button" data-filter="marketing" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+            Marketing y Web
+          </button>
+          <button type="button" data-filter="ai-dev" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+            IA y Desarrollo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENFOQUE MULTIDISCIPLINARIO Y USO DE IA -->
+    <section id="enfoque" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">01 / Propuesta de valor</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Perfil Multidisciplinario &amp; IA para Resolver</h2>
+        </div>
+        <span class="text-xs text-slate-400">Adaptable a distintos roles y necesidades</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-3" data-areas="infra marketing ai-dev">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white">Capacidad para cubrir más de un frente</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Perfil Amplio</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Puedo atender puestos técnicos, operativos o de soporte —respaldado por mi formación en Ingeniería de Sistemas (último semestre pendiente), experiencia en redes y disposición operativa— y al mismo tiempo aportar valor en captación digital, medición, páginas web y soluciones con IA según crezca o cambie la necesidad del equipo.
+          </p>
+        </article>
+
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-3" data-areas="ai-dev marketing infra">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-white">Uso intensivo de IA en el día a día</h3>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/15 border border-violet-400/35 text-violet-300">ChatGPT · Claude</span>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Trabajo habitualmente con <strong class="text-cyan-300 font-semibold">ChatGPT, Claude y asistentes de código</strong> para investigar problemas técnicos, diagnosticar fallos, estructurar proyectos, crear páginas web y automatizar procesos. Cuando una solución no funciona, comparo caminos, ajusto instrucciones y pruebo hasta resolverlo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ÁREAS Y HABILIDADES -->
+    <section id="capacidades" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-violet-400">02 / Habilidades y herramientas</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Áreas de Conocimiento</h2>
+        </div>
+        <span class="text-xs text-slate-400">Herramientas y práctica real</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Infraestructura y Redes -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4" data-areas="infra">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Infraestructura, Redes y Soporte</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Redes &amp; Sistemas</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Diagnóstico de conectividad, monitoreo de equipos de red, <strong class="text-white font-semibold">configuración de routers (QoS, filtrado MAC)</strong>, soporte técnico de hardware y software, control de inventarios, paquete Office y disposición para trabajo operativo y en campo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">Configuración de Routers</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">QoS y Filtrado MAC</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">Diagnóstico de Conectividad</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">Soporte y Campo</span>
+          </div>
+        </article>
+
+        <!-- Marketing Digital y Analítica -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4" data-areas="marketing">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Marketing Digital y Analítica</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Paid Media</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Campañas en <strong class="text-white font-semibold">Meta Ads</strong> (clientes potenciales, tráfico, interacción y remarketing) y bases de <strong class="text-white font-semibold">Google Ads</strong>. Medición con <strong class="text-white font-semibold">Google Analytics 4 (GA4), Google Tag Manager, Meta Pixel y Looker Studio</strong>, además de GoHighLevel y Mailchimp.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-emerald-200 border border-emerald-500/25">Meta Ads &amp; Google Ads</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-emerald-200 border border-emerald-500/25">GA4 &amp; GTM</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-emerald-200 border border-emerald-500/25">Meta Pixel &amp; Looker Studio</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-emerald-200 border border-emerald-500/25">GoHighLevel &amp; Mailchimp</span>
+          </div>
+        </article>
+
+        <!-- Desarrollo Web y E-commerce -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4" data-areas="marketing ai-dev">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">Web, Landing Pages y E-commerce</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Diseño y Conversión</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Creación y mejora de sitios web y <strong class="text-white font-semibold">landing pages</strong> orientadas a conversión y adaptables a dispositivos móviles. Trabajo en <strong class="text-white font-semibold">WordPress</strong> (edición de plugins y mejoras funcionales), <strong class="text-white font-semibold">Shopify</strong>, HTML y CSS.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">WordPress</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">Shopify</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">Landing Pages</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-cyan-200 border border-cyan-500/25">HTML &amp; CSS</span>
+          </div>
+        </article>
+
+        <!-- IA Aplicada y Desarrollo -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4" data-areas="ai-dev">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-bold text-white">IA Aplicada y Desarrollo</h3>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-300">Automatización &amp; Apps</span>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Apoyo en programación, automatización de tareas, análisis de información y resolución de incidencias con <strong class="text-white font-semibold">ChatGPT, Claude y asistentes de código</strong>. Desarrollo Android en proyecto propio con <strong class="text-white font-semibold">Kotlin, Jetpack Compose, Room, Hilt, KSP, MVVM y Clean Architecture</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-violet-200 border border-violet-500/25">Asistentes de Código / IA</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-violet-200 border border-violet-500/25">Kotlin &amp; Jetpack Compose</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-violet-200 border border-violet-500/25">Room &amp; Hilt / KSP</span>
+            <span class="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-950/80 text-violet-200 border border-violet-500/25">MVVM &amp; Clean Architecture</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA LABORAL -->
+    <section id="experiencia" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-400">03 / Trayectoria verificable</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Experiencia Laboral</h2>
+        </div>
+        <span class="text-xs text-slate-400">Cargos, fechas y alcances reales</span>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Freelance / Marketing & Web -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-4" data-areas="marketing ai-dev">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">Freelancer — Marketing Digital, Web y Soluciones Digitales</h3>
+              <p class="text-xs sm:text-sm text-cyan-300/90 font-medium">Workana y Proyectos Independientes</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 w-fit">
+              Enero 2023 – Actualidad
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Gestión de campañas en Meta Ads, integración con tiendas digitales, mejoras web y apoyo técnico asistido por IA para agilizar investigación, contenidos y resolución de problemas:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1">
+              <p class="font-bold text-white">Hospedaje y Turismo El Favor de Dios <span class="font-normal text-slate-400">(Dic 2023 – Actualidad)</span></p>
+              <p class="text-slate-300 leading-relaxed">Campañas de interacción para captación de clientes potenciales por WhatsApp, remarketing y públicos personalizados (presupuesto de $100).</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1">
+              <p class="font-bold text-white">Insecta Digital — Agencia de Marketing <span class="font-normal text-slate-400">(Nov 2023 – Dic 2023)</span></p>
+              <p class="text-slate-300 leading-relaxed">Asistencia en creación de campañas de conversiones, clientes potenciales, interacción y remarketing, con públicos personalizados y presupuestos de $150 a $350.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1">
+              <p class="font-bold text-white">Einbloom-collection.ch <span class="font-normal text-slate-400">(Ago 2023 – Oct 2023)</span></p>
+              <p class="text-slate-300 leading-relaxed">Administración de campañas de tráfico frío, remarketing y ofertas especiales con presupuesto de $300, alcanzando un ROI del 8% al 10%.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800/90 space-y-1">
+              <p class="font-bold text-white">Empresa Inmobiliaria (preguntalealeo.com) <span class="font-normal text-slate-400">(Mar 2023 – Jul 2023)</span></p>
+              <p class="text-slate-300 leading-relaxed">Creación y gestión de campañas de clientes potenciales, tráfico al sitio web y remarketing con presupuesto mensual de $400.</p>
+            </div>
+          </div>
+
+          <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-300 space-y-1.5">
+            <li><strong class="text-white font-semibold">Implementación web y e-commerce:</strong> Integración de Facebook/Meta Ads con Shopify, mejoras en páginas de WordPress y edición de plugins.</li>
+          </ul>
+        </article>
+
+        <!-- Analista de Sistemas -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-3" data-areas="infra">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">Analista de Sistemas</h3>
+              <p class="text-xs sm:text-sm text-emerald-300/90 font-medium">Laboratorio Clínico San Miguel Arcángel</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 w-fit">
+              Enero 2019 – Octubre 2019
+            </span>
+          </div>
+
+          <ul class="list-disc pl-5 text-xs sm:text-sm text-slate-300 space-y-1.5">
+            <li>Ejecución de actividades necesarias para garantizar la operatividad de la plataforma de red, equipos informáticos y software del sistema.</li>
+            <li>Monitoreo constante de los equipos de red y resolución de incidencias técnicas.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROYECTOS PROPIOS -->
+    <section id="proyectos" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-cyan-400">04 / Proyectos personales</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Desarrollo, Análisis y Automatización con IA</h2>
+        </div>
+        <span class="text-xs text-slate-400">Proyectos propios (no empleo formal externo)</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- FincaApp Venezuela -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-3" data-areas="ai-dev infra">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">FincaApp Venezuela</h3>
+              <p class="text-xs font-medium text-cyan-300">Aplicación Android de Gestión y Trazabilidad Ganadera</p>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shrink-0">Proyecto Propio</span>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Aplicación Android <strong class="text-white font-semibold">offline-first</strong> con persistencia local para explotaciones ganaderas. Trabajo en estructuración de módulos, reglas de negocio, modelado de entidades/relaciones y validación de implementaciones con <strong class="text-white font-semibold">Kotlin, Jetpack Compose, Room, Hilt y KSP</strong> bajo <strong class="text-white font-semibold">MVVM y Clean Architecture</strong>.
+          </p>
+        </article>
+
+        <!-- Herramientas de análisis y automatización con IA -->
+        <article class="filter-item bento-card rounded-2xl p-5 sm:p-6 space-y-3" data-areas="ai-dev marketing">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">Herramientas de Análisis y Automatización con IA</h3>
+              <p class="text-xs font-medium text-violet-300">Investigación, Web y Resolución Técnica</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-violet-500/20 border border-violet-400/35 text-violet-200 shrink-0">Uso Diario</span>
+          </div>
+
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Construcción de utilidades de análisis, flujos de automatización, páginas de aterrizaje enfocadas en conversión y soluciones técnicas apoyadas en <strong class="text-white font-semibold">ChatGPT, Claude y asistentes de código</strong>, combinando criterio de sistemas, iteración de instrucciones y pruebas prácticas.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN Y CERTIFICACIONES -->
+    <section id="formacion" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-violet-400">05 / Estudios y certificaciones</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Formación Académica</h2>
+        </div>
+        <span class="text-xs text-slate-400">Datos académicos exactos</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="filter-item bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2" data-areas="infra ai-dev">
+          <div>
+            <p class="text-sm font-bold text-white">Ingeniería de Sistemas</p>
+            <p class="text-xs text-slate-300">Instituto Universitario Politécnico Santiago Mariño (IUPSM) · Extensión Valencia</p>
+          </div>
+          <p class="text-xs font-semibold text-cyan-300">2014 – 2022 · <span class="font-normal text-slate-300">Último semestre pendiente por cursar</span></p>
+        </div>
+
+        <div class="filter-item bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2" data-areas="marketing">
+          <div>
+            <p class="text-sm font-bold text-white">Marketing Digital (20 horas académicas)</p>
+            <p class="text-xs text-slate-300">UNEWEB — Instituto Comunicación Web</p>
+          </div>
+          <p class="text-xs font-semibold text-emerald-300">Septiembre 2023 · <span class="font-normal text-slate-300">Nota: 90,13%</span></p>
+        </div>
+
+        <div class="filter-item bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2" data-areas="marketing">
+          <div>
+            <p class="text-sm font-bold text-white">Fundamentals of Digital Marketing</p>
+            <p class="text-xs text-slate-300">Google Actívate · ID de terminación: 170152559</p>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">28 de julio de 2023</p>
+        </div>
+
+        <div class="filter-item bento-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-2" data-areas="marketing">
+          <div>
+            <p class="text-sm font-bold text-white">Digitaliza paso a paso tu negocio con herramientas de Google</p>
+            <p class="text-xs text-slate-300">Google Actívate · ID de terminación: 170118906</p>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">19 de julio de 2023</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="border-t border-slate-800 pt-8 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-white">José Jiménez</p>
+        <p class="text-xs text-slate-400">
+          Tocuyo de la Costa, Estado Falcón, Venezuela · +58-414-414-1747 · joseyenkar13@gmail.com
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 no-print">
+        <button
+          type="button"
+          data-copy="José Jiménez | Tocuyo de la Costa, Falcón, Venezuela | +58-414-414-1747 | joseyenkar13@gmail.com"
+          data-label="Datos completos de contacto"
+          class="copy-trigger px-4 py-2 rounded-xl border border-slate-700 bg-slate-900/90 text-xs font-semibold text-white hover:border-cyan-400 transition-colors cursor-pointer"
+        >
+          Copiar resumen
+        </button>
+        <button
+          type="button"
+          data-open-contact="whatsapp"
+          class="open-contact-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-400 text-slate-950 hover:brightness-110 transition-all cursor-pointer"
+        >
+          Contactar ahora
+        </button>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- MODAL INTERACTIVO DE CONTACTO -->
+  <div
+    id="contact-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-modal-title"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+  >
+    <div class="bento-card w-full max-w-lg rounded-3xl p-6 sm:p-7 space-y-5 relative shadow-2xl border border-cyan-400/35">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-cyan-300">Contacto Directo</p>
+          <h2 id="contact-modal-title" class="text-xl font-bold text-white mt-0.5">Conversar con José Jiménez</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Tocuyo de la Costa, Estado Falcón · Presencial y Remoto</p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-modal"
+          aria-label="Cerrar ventana de contacto"
+          class="w-9 h-9 rounded-xl border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:border-cyan-400 flex items-center justify-center text-sm font-bold cursor-pointer transition-colors"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Accesos directos a WhatsApp, Correo y Copia rápida -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a
+          id="modal-whatsapp-link"
+          href="https://wa.me/584144141747?text=Hola%20Jos%C3%A9%2C%20vi%20tu%20curr%C3%ADculum%20web%20y%20me%20gustar%C3%ADa%20conversar."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-emerald-400 text-slate-950 hover:brightness-110 transition-all"
+        >
+          <span>Abrir WhatsApp</span>
+        </a>
+        <a
+          id="modal-mailto-link"
+          href="mailto:joseyenkar13@gmail.com?subject=Contacto%20desde%20CV%20Web%20%E2%80%94%20Jos%C3%A9%20Jim%C3%A9nez"
+          class="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-cyan-400 text-slate-950 hover:brightness-110 transition-all"
+        >
+          <span>Enviar Correo</span>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-copy="+58-414-414-1747"
+          data-label="Teléfono (+58-414-414-1747)"
+          class="copy-trigger flex-1 min-w-[130px] px-3 py-2 rounded-xl border border-slate-700 bg-slate-950/80 text-xs font-medium text-slate-200 hover:border-cyan-400 cursor-pointer transition-colors"
+        >
+          Copiar +58-414-414-1747
+        </button>
+        <button
+          type="button"
+          data-copy="joseyenkar13@gmail.com"
+          data-label="Correo (joseyenkar13@gmail.com)"
+          class="copy-trigger flex-1 min-w-[160px] px-3 py-2 rounded-xl border border-slate-700 bg-slate-950/80 text-xs font-medium text-slate-200 hover:border-cyan-400 cursor-pointer transition-colors"
+        >
+          Copiar correo
+        </button>
+      </div>
+
+      <!-- Formulario rápido con mensaje prearmado -->
+      <form id="quick-message-form" class="space-y-3 pt-2 border-t border-slate-800">
+        <div>
+          <label for="sender-name" class="block text-xs font-semibold text-slate-300 mb-1">Tu nombre o empresa (opcional)</label>
+          <input
+            id="sender-name"
+            type="text"
+            placeholder="Ej. María / Equipo de Selección"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+        </div>
+        <div>
+          <label for="sender-message" class="block text-xs font-semibold text-slate-300 mb-1">Mensaje prearmado o consulta</label>
+          <textarea
+            id="sender-message"
+            rows="3"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          >Hola José, revisé tu perfil profesional y me gustaría conversar contigo sobre una oportunidad.</textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button
+            type="submit"
+            id="btn-send-wa-form"
+            class="flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 via-emerald-400 to-violet-400 text-slate-950 hover:brightness-110 transition-all cursor-pointer"
+          >
+            Enviar por WhatsApp con mensaje
+          </button>
+          <button
+            type="button"
+            id="btn-send-mail-form"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-violet-400/45 bg-violet-500/15 text-violet-200 hover:bg-violet-500/25 transition-colors cursor-pointer"
+          >
+            Abrir en Correo
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toastBanner = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+      let toastTimeout = null;
+
+      /**
+       * Muestra una notificación visual no bloqueante en pantalla.
+       * @param {string} message
+       */
+      function showToast(message) {
+        if (!toastBanner || !toastText) return;
+        toastText.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+          toastBanner.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        }, 2800);
+      }
+
+      /**
+       * Gestiona la foto de perfil con ruta relativa foto.png, respaldo JJ y carga local con FileReader.
+       */
+      const profilePhoto = document.getElementById('profile-photo');
+      const photoFallbackBadge = document.getElementById('photo-fallback-badge');
+      const photoUploadInput = document.getElementById('photo-upload-input');
+
+      if (profilePhoto && photoFallbackBadge) {
+        const showFallback = () => {
+          profilePhoto.classList.add('hidden');
+          photoFallbackBadge.classList.remove('hidden');
+          photoFallbackBadge.classList.add('flex');
+        };
+
+        const showPhoto = () => {
+          photoFallbackBadge.classList.add('hidden');
+          photoFallbackBadge.classList.remove('flex');
+          profilePhoto.classList.remove('hidden');
+        };
+
+        profilePhoto.addEventListener('error', showFallback);
+        profilePhoto.addEventListener('load', () => {
+          if (profilePhoto.naturalWidth === 0) {
+            showFallback();
+          } else {
+            showPhoto();
+          }
+        });
+
+        if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
+          showFallback();
+        }
+      }
+
+      if (photoUploadInput && profilePhoto) {
+        photoUploadInput.addEventListener('change', (event) => {
+          try {
+            const target = event.target;
+            const file = target && target.files && target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              if (e.target && typeof e.target.result === 'string') {
+                profilePhoto.src = e.target.result;
+                if (photoFallbackBadge) {
+                  photoFallbackBadge.classList.add('hidden');
+                  photoFallbackBadge.classList.remove('flex');
+                }
+                profilePhoto.classList.remove('hidden');
+                showToast('Foto cargada al instante en tu perfil.');
+              }
+            };
+            reader.onerror = () => {
+              showToast('No se pudo leer la imagen seleccionada.');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            showToast('Ocurrió un error al cargar la foto.');
+          }
+        });
+      }
+
+      /**
+       * Copia texto al portapapeles utilizando execCommand('copy') como vía principal
+       * y resguardo de navigator.clipboard dentro de bloques try/catch.
+       * @param {string} text
+       * @returns {boolean}
+       */
+      function copyTextSafely(text) {
+        if (!text) return false;
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) return true;
+        } catch (err) {
+          // Continuar al siguiente intento
+        }
+
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).catch(() => {});
+            return true;
+          }
+        } catch (err) {
+          // Ignorar restricciones de permisos en iframe
+        }
+        return false;
+      }
+
+      document.querySelectorAll('.copy-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-copy') || '';
+          const label = btn.getAttribute('data-label') || 'Dato';
+          const copied = copyTextSafely(val);
+          showToast(copied ? `${label} copiado.` : `Copia manual: ${val}`);
+        });
+      });
+
+      const headerCopyBtn = document.getElementById('btn-copy-header');
+      if (headerCopyBtn) {
+        headerCopyBtn.addEventListener('click', () => {
+          const info = 'José Jiménez | Tocuyo de la Costa, Falcón, Venezuela | +58-414-414-1747 | joseyenkar13@gmail.com';
+          const copied = copyTextSafely(info);
+          showToast(copied ? 'Datos de contacto copiados.' : info);
+        });
+      }
+
+      /**
+       * Impresión o exportación a PDF sin errores.
+       */
+      const printBtn = document.getElementById('btn-print-cv');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          try {
+            window.print();
+          } catch (err) {
+            showToast('Usa la opción Imprimir / Guardar como PDF de tu navegador.');
+          }
+        });
+      }
+
+      /**
+       * Filtros interactivos por área del perfil.
+       */
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const filterItems = document.querySelectorAll('.filter-item');
+      const filterDescription = document.getElementById('filter-description');
+
+      const filterDescriptions = {
+        all: 'Mostrando todo el perfil: infraestructura y redes, marketing digital y web, e inteligencia artificial y desarrollo.',
+        infra: 'Resaltando infraestructura, redes, configuración de routers (QoS/filtrado MAC), diagnóstico de conectividad y soporte.',
+        marketing: 'Resaltando Meta Ads, Google Ads, analítica (GA4, GTM, Meta Pixel, Looker Studio) y gestión web/e-commerce.',
+        'ai-dev': 'Resaltando uso diario de IA (ChatGPT, Claude, asistentes de código), desarrollo web y FincaApp Venezuela.'
+      };
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filterValue = btn.getAttribute('data-filter') || 'all';
+
+          filterButtons.forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+
+          if (filterDescription && filterDescriptions[filterValue]) {
+            filterDescription.textContent = filterDescriptions[filterValue];
+          }
+
+          filterItems.forEach((item) => {
+            const areasAttr = item.getAttribute('data-areas') || '';
+            const areasList = areasAttr.split(/\s+/).filter(Boolean);
+            if (filterValue === 'all' || areasList.includes(filterValue)) {
+              item.classList.remove('is-hidden-area');
+            } else {
+              item.classList.add('is-hidden-area');
+            }
+          });
+        });
+      });
+
+      /**
+       * Modal interactivo de contacto con WhatsApp, Correo y formulario prearmado.
+       */
+      const contactModal = document.getElementById('contact-modal');
+      const closeModalBtn = document.getElementById('btn-close-modal');
+      const openContactButtons = document.querySelectorAll('.open-contact-btn');
+      const quickForm = document.getElementById('quick-message-form');
+      const senderNameInput = document.getElementById('sender-name');
+      const senderMessageInput = document.getElementById('sender-message');
+      const sendMailFormBtn = document.getElementById('btn-send-mail-form');
+
+      function openContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.remove('hidden');
+        contactModal.classList.add('flex');
+        if (senderMessageInput) {
+          senderMessageInput.focus();
+        }
+      }
+
+      function closeContactModal() {
+        if (!contactModal) return;
+        contactModal.classList.add('hidden');
+        contactModal.classList.remove('flex');
+      }
+
+      openContactButtons.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openContactModal();
+        });
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeContactModal);
+      }
+
+      if (contactModal) {
+        contactModal.addEventListener('click', (e) => {
+          if (e.target === contactModal) {
+            closeContactModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && contactModal && !contactModal.classList.contains('hidden')) {
+          closeContactModal();
+        }
+      });
+
+      function buildComposedMessage() {
+        const name = senderNameInput ? senderNameInput.value.trim() : '';
+        const body = senderMessageInput ? senderMessageInput.value.trim() : '';
+        const prefix = name ? `Hola José, soy ${name}. ` : '';
+        return (prefix + body).trim() || 'Hola José, me gustaría conversar contigo.';
+      }
+
+      if (quickForm) {
+        quickForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          try {
+            const text = buildComposedMessage();
+            const waUrl = `https://wa.me/584144141747?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('Abriendo WhatsApp con tu mensaje listo.');
+          } catch (err) {
+            showToast('No se pudo abrir WhatsApp automáticamente.');
+          }
+        });
+      }
+
+      if (sendMailFormBtn) {
+        sendMailFormBtn.addEventListener('click', () => {
+          try {
+            const name = senderNameInput ? senderNameInput.value.trim() : '';
+            const text = buildComposedMessage();
+            const subject = encodeURIComponent(name ? `Contacto de ${name} — CV José Jiménez` : 'Contacto desde CV Web — José Jiménez');
+            const mailtoUrl = `mailto:joseyenkar13@gmail.com?subject=${subject}&body=${encodeURIComponent(text)}`;
+            window.location.href = mailtoUrl;
+            showToast('Abriendo cliente de correo con el mensaje preparado.');
+          } catch (err) {
+            showToast('No se pudo abrir el cliente de correo.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
